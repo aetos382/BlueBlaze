@@ -21,7 +21,7 @@ ARG DEVCONTAINER_VERSION=0.89.0
 ARG RENOVATE_VERSION=43.288.0
 
 # ---- op (1Password CLI) stage ----
-FROM 1password/op:2.42.0@sha256:b0d7eebcb09bdc9d5862af91533e1851c968d4f969270c906f5da8c574f87e93 AS op
+FROM 1password/op:2.44.0@sha256:c10e5bcacebcfe076103a1346db6844b40951ddefb6c9c74b0f54ef7c0892a53 AS op
 
 # ---- Main stage ----
 FROM mcr.microsoft.com/devcontainers/base:3.0.3-noble@sha256:c5cc2b45afe06a1df3aba17e58ba0dc4a02b999493198dab37dd0ccd4e2b0705
