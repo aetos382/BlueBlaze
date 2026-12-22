@@ -12,7 +12,7 @@ ARG CLAUDE_CODE_VERSION=2.1.352
 ARG NPM_VERSION=12.2.3
 
 # renovate: datasource=github-releases depName=bluesky-social/goat
-ARG GOAT_VERSION=v0.2.10
+ARG GOAT_VERSION=v0.2.11
 
 # renovate: datasource=npm depName=@devcontainers/cli
 ARG DEVCONTAINER_VERSION=0.89.0
