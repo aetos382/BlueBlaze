@@ -58,6 +58,7 @@ jobs:
           --coverage
           --coverage-output-format cobertura
           --report-trx
+          --results-directory TestResults
           -p:BlueBlazeGeneratorCliExe="${{ runner.temp }}/bbgen/BlueBlaze.LexiconGenerator.Cli"
           -bl:${{ runner.temp }}/test.binlog
 
