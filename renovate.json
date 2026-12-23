@@ -1,21 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "configMigration": true,
-  "labels": ["dependencies"],
   "extends": [
-    "config:best-practices",
-    "customManagers:dockerfileVersions",
-    "customManagers:githubActionsVersions",
-    "group:definitelyTyped",
-    "group:dotNetCore",
-    "helpers:pinGitHubActionDigestsToSemver",
-    "security:openssf-scorecard"
+    "github>aetos382/renovate-presets//presets/default",
+    "github>aetos382/renovate-presets//presets/devcontainer",
+    "github>aetos382/renovate-presets//presets/dotnet",
+    "group:definitelyTyped"
   ],
-  "timezone": "Asia/Tokyo",
-  "minimumReleaseAge": "3 days",
-  "osvVulnerabilityAlerts": true,
-  "dependencyDashboardOSVVulnerabilitySummary": "all",
-  "pinDigests": true,
   "ignorePaths": [
     ".github/workflows/*.lock.yml"
   ],
@@ -23,55 +13,6 @@
     "enabled": true
   },
   "packageRules": [
-    {
-      "matchDatasources": ["nuget"],
-      "automerge": true,
-      "description": "Auto-merge minor/patch NuGet updates (safety is gated by CI)"
-    },
-    {
-      "matchDatasources": ["nuget"],
-      "matchDepNames": ["Microsoft.CodeAnalysis.**"],
-      "groupName": "Roslyn",
-      "automerge": false,
-      "description": "Update Roslyn separately and merge it manually - source generators cannot be loaded if they reference a Roslyn newer than the compiler in the .NET SDK"
-    },
-    {
-      "matchDepNames": [
-        "Microsoft.NETFramework.ReferenceAssemblies",
-        "System.Memory",
-        "System.Threading.Tasks.Extensions"
-      ],
-      "abandonmentThreshold": null,
-      "description": "Suppress abandonment alert - finished legacy package, not truly abandoned"
-    },
-    {
-      "matchDatasources": ["devcontainer-feature"],
-      "automerge": true,
-      "description": "Auto-merge minor/patch updates for devcontainer features"
-    },
-    {
-      "matchDepNames": ["dotnet-sdk"],
-      "groupName": ".NET SDK version",
-      "description": "Keep global.json and devcontainer.json dotnet feature version in sync"
-    },
-    {
-      "matchDatasources": ["github-tags"],
-      "automerge": true,
-      "description": "Auto-merge minor/patch/pin/digest updates for trusted GitHub Actions",
-      "matchDepNames": [
-        "/^actions//",
-        "/^microsoft//",
-        "/^github//",
-        "/^advanced-security//"
-      ]
-    },
-    {
-      "matchDatasources": ["npm"],
-      "matchDepTypes": ["devDependencies"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true,
-      "description": "Auto-merge dev-only npm minor/patch"
-    },
     {
       "matchFileNames": [".devcontainer/Dockerfile"],
       "matchUpdateTypes": ["minor", "patch"],
@@ -81,45 +22,9 @@
     {
       "matchDepNames": ["submodules/atproto"],
       "matchDatasources": ["git-refs"],
+      "matchUpdateTypes": ["digest"],
       "automerge": true,
       "description": "Auto-merge atproto submodule updates"
-    },
-    {
-      "matchUpdateTypes": ["pin", "pinDigest"],
-      "minimumReleaseAge": null,
-      "automerge": true,
-      "description": "Allow automerge pin updates"
-    },
-    {
-      "matchUpdateTypes": ["rollback", "replacement"],
-      "minimumReleaseAge": null,
-      "automerge": false,
-      "commitMessagePrefix": "[cautionable]",
-      "description": "Report cautionable updates"
-    },
-    {
-      "matchUpdateTypes": ["major"],
-      "automerge": false,
-      "description": "Don't automerge major updates"
     }
-  ],
-  "customManagers": [
-    {
-      "customType": "jsonata",
-      "fileFormat": "json",
-      "managerFilePatterns": [
-        "/^\\.devcontainer/devcontainer\\.json$/"
-      ],
-      "matchStrings": [
-        "{\"depName\": \"dotnet-sdk\", \"currentValue\": features.`ghcr.io/devcontainers/features/dotnet:2`.version, \"datasource\": \"dotnet-version\"}"
-      ],
-      "description": "devcontainer feature's dotnet SDK version, synced with global.json via groupName"
-    }
-  ],
-  "vulnerabilityAlerts": {
-    "enabled": true,
-    "automerge": true,
-    "minimumReleaseAge": null,
-    "addLabels": ["security"]
-  }
+  ]
 }
