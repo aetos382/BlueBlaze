@@ -1,0 +1,17 @@
+name: Renovate config
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  # 共有 preset と同じく @main で参照する。検証に使う Renovate のバージョンは、再利用可能ワークフローに書いてある。
+  renovate-config:
+    uses: aetos382/renovate-presets/.github/workflows/renovate-config.yml@main
