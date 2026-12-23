@@ -6,6 +6,9 @@
     "github>aetos382/renovate-presets//presets/dotnet",
     "group:definitelyTyped"
   ],
+  "constraints": {
+    "ghActionsLock": "v0.5.1"
+  },
   "ignorePaths": [
     ".github/workflows/*.lock.yml"
   ],
