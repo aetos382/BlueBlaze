@@ -9,4 +9,4 @@
 **/*.lock.json linguist-generated=true -merge
 **/*-lock.json linguist-generated=true -merge
 
-.github/workflows/*.lock.yml linguist-generated=true merge=ours
+.github/workflows/*.lock.yml linguist-generated=true -merge
