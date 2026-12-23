@@ -12,8 +12,8 @@ on:
     # (gh-aw compile 時に出るセキュリティ/パフォーマンス警告は許容する)。
 
 # PR 起因の Test ワークフローが失敗で完了した場合のみエージェントを起動する。
-# - cancelled は対象外: test.yml の binlog アップロードは if: failure() のみで
-#   実行されるため、cancelled では binlog を取得できずほぼ確実に noop になる。
+# - cancelled は対象外: test.yml が使う dotnet-test action は、キャンセル時には binlog を
+#   アップロードしないため、cancelled では binlog を取得できずほぼ確実に noop になる。
 #   その noop のためだけに AI Credits を消費するのは無駄なので除外する。
 # - event == 'pull_request' に限定: Test は push(main) でも走るが、push 失敗には
 #   コメント先の PR が存在せず、これも無駄な noop 実行になるだけなので除外する。
@@ -28,7 +28,7 @@ permissions:
   contents: read
   pull-requests: read
 
-# Test ワークフロー(test.yml)がアップロードした test-binlog artifact を
+# Test ワークフロー(test.yml)がアップロードした build-binlog artifact を
 # /tmp/test.binlog にダウンロードし、binlog-mcp コンテナへ読み取り専用でマウントする。
 mcp-servers:
   binlog-mcp:
@@ -42,7 +42,7 @@ steps:
     uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
     continue-on-error: true
     with:
-      name: test-binlog
+      name: build-binlog
       run-id: ${{ github.event.workflow_run.id }}
       github-token: ${{ secrets.GITHUB_TOKEN }}
       path: /tmp/download
@@ -50,8 +50,8 @@ steps:
   - name: Stage binlog for MCP mount
     run: |
       set -euo pipefail
-      if [ -f /tmp/download/test.binlog ]; then
-        cp /tmp/download/test.binlog /tmp/test.binlog
+      if [ -f /tmp/download/build.binlog ]; then
+        cp /tmp/download/build.binlog /tmp/test.binlog
         echo "GH_AW_BINLOG_FOUND=true" >> "$GITHUB_ENV"
       else
         echo "GH_AW_BINLOG_FOUND=false" >> "$GITHUB_ENV"
