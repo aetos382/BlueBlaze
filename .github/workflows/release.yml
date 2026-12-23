@@ -45,7 +45,6 @@ jobs:
           dotnet pack BlueBlaze.slnx
           --configuration Release
           -p:Version=${{ inputs.version }}
-          -p:GenerateSBOM=true
           -p:BlueBlazeGeneratorCliExe="${{ runner.temp }}/bbgen/BlueBlaze.LexiconGenerator.Cli"
           -bl:pack.binlog
           --no-logo
@@ -119,7 +118,6 @@ jobs:
           --configuration Release
           --runtime ${{ matrix.rid }}
           -p:Version=${{ inputs.version }}
-          -p:GenerateSBOM=true
           -bl:lexgen-cli-${{ matrix.rid }}.binlog
           --no-logo
 
@@ -129,7 +127,6 @@ jobs:
           --configuration Release
           --runtime ${{ matrix.rid }}
           -p:Version=${{ inputs.version }}
-          -p:GenerateSBOM=true
           -p:BlueBlazeGeneratorCliExe="${{ runner.temp }}/bbgen/BlueBlaze.LexiconGenerator.Cli${{ matrix.exe }}"
           -bl:client-cli-${{ matrix.rid }}.binlog
           --no-logo

@@ -29,6 +29,13 @@
       "description": "Auto-merge minor/patch NuGet updates (safety is gated by CI)"
     },
     {
+      "matchDatasources": ["nuget"],
+      "matchDepNames": ["Microsoft.CodeAnalysis.**"],
+      "groupName": "Roslyn",
+      "automerge": false,
+      "description": "Update Roslyn separately and merge it manually - source generators cannot be loaded if they reference a Roslyn newer than the compiler in the .NET SDK"
+    },
+    {
       "matchDepNames": [
         "Microsoft.NETFramework.ReferenceAssemblies",
         "System.Memory",
