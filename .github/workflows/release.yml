@@ -17,13 +17,13 @@ jobs:
     runs-on: ubuntu-slim
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           submodules: true
           persist-credentials: false
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: global.json
           cache: true
@@ -31,7 +31,7 @@ jobs:
 
       - name: Cache LexiconGenerator.Cli
         id: bbgen-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@v6.1.0
         with:
           path: ${{ runner.temp }}/bbgen
           key: bbgen_ubuntu-slim_${{ hashFiles('global.json', 'Directory.Build.props', 'Directory.Build.targets', 'Directory.Packages.props', 'BeforeMicrosoftNETSdkTargets.targets', 'Generators/LexiconGenerator/Cli/**', 'Generators/LexiconGenerator/Core/**') }}
@@ -51,7 +51,7 @@ jobs:
 
       - parallel:
         - name: Upload nupkgs
-          uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          uses: actions/upload-artifact@v7.0.2
           with:
             name: nupkgs-any
             path: |
@@ -60,7 +60,7 @@ jobs:
             compression-level: 0
 
         - name: Upload binlogs
-          uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          uses: actions/upload-artifact@v7.0.2
           if: always()
           with:
             name: binlogs-any
@@ -89,13 +89,13 @@ jobs:
     runs-on: ${{ matrix.runner }}
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           submodules: true
           persist-credentials: false
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: global.json
           cache: true
@@ -103,7 +103,7 @@ jobs:
 
       - name: Cache LexiconGenerator.Cli
         id: bbgen-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@v6.1.0
         with:
           path: ${{ runner.temp }}/bbgen
           key: bbgen_${{ matrix.runner }}_${{ matrix.rid }}_${{ hashFiles('global.json', 'Directory.Build.props', 'Directory.Build.targets', 'Directory.Packages.props', 'BeforeMicrosoftNETSdkTargets.targets', 'Generators/LexiconGenerator/Cli/**', 'Generators/LexiconGenerator/Core/**') }}
@@ -133,14 +133,14 @@ jobs:
 
       - parallel:
         - name: Upload nupkgs
-          uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          uses: actions/upload-artifact@v7.0.2
           with:
             name: nupkgs-${{ matrix.rid }}
             path: artifacts/package/release/*.nupkg
             compression-level: 0
 
         - name: Upload binlogs
-          uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          uses: actions/upload-artifact@v7.0.2
           if: always()
           with:
             name: binlogs-${{ matrix.rid }}
@@ -156,7 +156,7 @@ jobs:
     steps:
       - parallel:
         - name: Merge nupkgs
-          uses: actions/upload-artifact/merge@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          uses: actions/upload-artifact/merge@v7.0.2
           with:
             name: nupkgs
             pattern: nupkgs-*
@@ -164,7 +164,7 @@ jobs:
             compression-level: 0
 
         - name: Merge binlogs
-          uses: actions/upload-artifact/merge@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          uses: actions/upload-artifact/merge@v7.0.2
           if: always()
           with:
             name: binlogs
@@ -186,13 +186,13 @@ jobs:
 
     steps:
       - name: Setup .NET
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: 11.0.x
           cache: false
 
       - name: Download packages
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: nupkgs
           path: packages
