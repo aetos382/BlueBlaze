@@ -18,7 +18,7 @@ ARG GOAT_VERSION=v0.2.11
 ARG DEVCONTAINER_VERSION=0.93.0
 
 # renovate: datasource=npm depName=renovate
-ARG RENOVATE_VERSION=43.288.0
+ARG RENOVATE_VERSION=45.49.6
 
 # ---- op (1Password CLI) stage ----
 FROM 1password/op:2.44.0@sha256:c10e5bcacebcfe076103a1346db6844b40951ddefb6c9c74b0f54ef7c0892a53 AS op
