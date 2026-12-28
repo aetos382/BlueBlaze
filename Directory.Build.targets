@@ -1,9 +1,4 @@
 <Project>
-  <!-- TargetFramework は csproj で決まるので、Directory.Build.props ではなくここに書く。 -->
-  <PropertyGroup>
-    <IsAotCompatible Condition="'$(IsAotCompatible)' == '' and $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">true</IsAotCompatible>
-  </PropertyGroup>
-
   <ItemGroup Condition="'$(UsePolyfills)' == 'true'">
     <Compile Include="$(MSBuildThisFileDirectory)Polyfills\**\*.cs" LinkBase="Polyfills" />
   </ItemGroup>
