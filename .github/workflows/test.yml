@@ -45,7 +45,7 @@ jobs:
         # ビルドは全 TargetFramework、テストは net11.0 だけで行う。net481 等の他の
         # TargetFramework は、ビルドだけを行ってコンパイル エラーを検出する。
         # 保存される binlog は、ビルド失敗解析ワークフロー(build-failure-analysis.md)が参照する。
-        uses: aetos382/actions/dotnet-test@v1.3.0
+        uses: aetos382/actions/dotnet-test@v1.5.0
         with:
           build-args: |
             -p:BlueBlazeGeneratorCliExe=${{ runner.temp }}/bbgen/BlueBlaze.LexiconGenerator.Cli
