@@ -1,5 +1,7 @@
 using System.Linq;
 
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
 namespace BlueBlaze.CommandGenerator.Tests;
 
 [TestClass]

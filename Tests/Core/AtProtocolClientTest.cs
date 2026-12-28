@@ -8,6 +8,8 @@ using System.Threading.Tasks;
 
 using BlueBlaze.Core;
 
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
 namespace BlueBlaze.Core.Tests;
 
 [TestClass]
