@@ -15,7 +15,7 @@ public sealed class LexiconSourceGenerator :
 
     private static readonly DiagnosticDescriptor ErrorDescriptor = new(
         id: "BB0001",
-        title: ResourcesRoslyn.ErrorDescriptorTitle,
+        title: Resources.GetLocalizableResourceString(nameof(Resources.ErrorDescriptorTitle)),
         messageFormat: "{0}",
         category: "LexiconGenerator",
         defaultSeverity: Microsoft.CodeAnalysis.DiagnosticSeverity.Error,
@@ -23,7 +23,7 @@ public sealed class LexiconSourceGenerator :
 
     private static readonly DiagnosticDescriptor WarningDescriptor = new(
         id: "BB0002",
-        title: ResourcesRoslyn.WarningDescriptorTitle,
+        title: Resources.GetLocalizableResourceString(nameof(Resources.WarningDescriptorTitle)),
         messageFormat: "{0}",
         category: "LexiconGenerator",
         defaultSeverity: Microsoft.CodeAnalysis.DiagnosticSeverity.Warning,

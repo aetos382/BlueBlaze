@@ -1,7 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <Import Project="..\..\ResxSourceGenerator\build\BlueBlaze.ResxSourceGenerator.props" />
-
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <IsRoslynComponent>true</IsRoslynComponent>
@@ -11,6 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Aetos.ResxSourceGenerator">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp">
       <PrivateAssets>all</PrivateAssets>
       <ExcludeAssets>runtime</ExcludeAssets>
@@ -21,15 +23,12 @@
     <ProjectReference Include="..\Core\LexiconGenerator.Core.csproj">
       <PrivateAssets>all</PrivateAssets>
     </ProjectReference>
-    <ProjectReference Include="..\..\ResxSourceGenerator\ResxSourceGenerator.csproj">
-      <OutputItemType>Analyzer</OutputItemType>
-      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
-    </ProjectReference>
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Update="Resources.resx">
-      <GenerateRoslynResources>true</GenerateRoslynResources>
+      <EmitFormatMethods>true</EmitFormatMethods>
+      <EmitLocalizableResourceStringMethod>true</EmitLocalizableResourceStringMethod>
     </EmbeddedResource>
   </ItemGroup>
 
