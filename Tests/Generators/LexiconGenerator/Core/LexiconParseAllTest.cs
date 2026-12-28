@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
 namespace BlueBlaze.LexiconGenerator.Core.Tests;
 
 [TestClass]
