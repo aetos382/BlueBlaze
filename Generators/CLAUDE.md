@@ -4,7 +4,6 @@
 
 - `CommandGenerator`: `Sources/Applications/Cli` で使用するコマンドを生成するプロジェクト
 - `LexiconGenerator`: AtProtocol および Bluesky 用の Lexicon JSON から C# 用のコードを生成するプロジェクト
-- `ResxSourceGenerator`: `*.resx` ファイルから型付けされたリソース文字列を取得するためのコードを生成するプロジェクト
 
 `LexiconGenerator` 以外はシンプルな Roslyn Source Generator である。
 
