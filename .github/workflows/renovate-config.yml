@@ -14,4 +14,4 @@ permissions:
 jobs:
   # 共有 preset と同じく @main で参照する。検証に使う Renovate のバージョンは、再利用可能ワークフローに書いてある。
   renovate-config:
-    uses: aetos382/renovate-presets/.github/workflows/renovate-config.yml@2cdca0655e330dafe306bf883e2a7f3f1f0d605a # main
+    uses: aetos382/renovate-presets/.github/workflows/renovate-config.yml@5289db13a1434c6a2fdb079d6abc40b040b22e7e # main
